@@ -22,9 +22,11 @@ function vm(){const sj=S[st.sj],o=sj.ond[st.i],v=vbOnd();
  if(st.vb){m.projectzin=VB[st.sj].velden[0];m.onderwerp=VB[st.sj].onderwerp;Object.assign(m,(v&&v.f)||{})}
  else{const d=D(),z=(d.velden[0]||'').trim(),t=(d.velden[1]||'').trim();if(z){m.projectzin=z;m.onderwerp=z}if(st.sj==='studentstart'&&t)m['theorie of model']=t}
  return m}
-function vulT(t){const m=vm();return t.replace(/\[([^\]]+)\]/g,(x,k)=>m[k]!==undefined?m[k]:x)}
+// eindigt een ingevulde waarde op . ? of !, dan vervalt de punt die erna in de prompt staat (geen ".." of "?.")
+const slot=(w,p)=>/[.?!]$/.test(String(w).trim())?'':p;
+function vulT(t){const m=vm();return t.replace(/\[([^\]]+)\](\.?)/g,(x,k,p)=>m[k]!==undefined?m[k]+slot(m[k],p):x)}
 function vul(t){const m=vm();
- return esc(t).replace(/\[([^\]]+)\]/g,(x,k)=>m[k]!==undefined?`<mark>${esc(m[k])}</mark>`:x)}
+ return esc(t).replace(/\[([^\]]+)\](\.?)/g,(x,k,p)=>m[k]!==undefined?`<mark>${esc(m[k])}</mark>`+slot(m[k],p):x)}
 const PD=[['Rol:','rol'],['Context:','context'],['Tekst:','context'],['Instructies:','instructie'],['Voorbeeld','voorbeeld']];
 function delen(h){return h.split('\n').map(l=>{const d=PD.find(x=>l.startsWith(x[0]));return `<div class="pdeel">${d?`<img src="iconen/okies-prompt-${d[1]}.png" alt="${d[1]}">`:'<span style="width:30px"></span>'}<div>${l}</div></div>`}).join('')}
 function render(s){if(s==='ond'&&!st.vb)bewaarOnd();bewaar();const A=document.getElementById('app');document.getElementById('vbbalk').style.display=st.vb?'block':'none';
@@ -135,6 +137,6 @@ window.addEventListener('beforeunload',e=>{if(heeftInvoer()&&JSON.stringify(DATA
 function voorPrint(){document.querySelectorAll('.printtekst').forEach(x=>x.remove());
  document.querySelectorAll('#app textarea').forEach(t=>{const d=document.createElement('div');d.className='printtekst';d.textContent=t.value.trim()||'(niet ingevuld)';t.after(d)})}
 window.addEventListener('beforeprint',voorPrint);
-const VERSIE='1.1.1';
+const VERSIE='1.1.2';
 document.getElementById('versie').textContent=VERSIE;
 render('start');

@@ -1,5 +1,12 @@
 # Versies
 
+## 1.1.2 (26-11-2026)
+
+Twee kleine punten uit de review van Iris (ernst laag):
+
+- B1: bij het afdrukken van een onderdeel of de lijst is de chip met de leeruitkomst (KB1, PL) weer zichtbaar; hij werd wit op wit.
+- B6: eindigt je invoer op een punt, vraagteken of uitroepteken, dan staat er in de prompt geen extra punt meer achter (geen ".." of "?.").
+
 ## 1.1.1 (26-11-2026)
 
 - In een onderdeel staan de blokken in de volgorde o K I E S, net als in de leerroute: Spelregels ("Mag dit erin?") staat achteraan, na Evalueren. Het spoor bovenaan volgt dezelfde volgorde (besluit Marcel 26-11-2026).

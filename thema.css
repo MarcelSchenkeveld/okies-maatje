@@ -221,7 +221,8 @@ header .htitel{min-width:0}
 @media print{header p{color:#6b6b6b!important}.card.accent{border-radius:8px}.sthead.op-veld .tegel{display:none}}
 .stappen a img[src*="beeldmerk"]{filter:none;opacity:1;border-radius:6px}
 /* Afdrukken: de kleur van aanpak, leeruitkomst en privacy draagt betekenis; ook zonder "achtergrondafbeeldingen" in het printvenster afdrukken */
-@media print{.pil,.chip,.priv{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.pil,.chip,.priv{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ondkop .chip,.list li .chip{background:var(--inkt)!important;color:#fff}}
 /* verwijzing naar Spelregels bij Instrueren (besluit Marcel 26-11-2026: Spelregels achteraan) */
 .verwijs{display:flex;align-items:center;gap:10px;margin:10px 0;padding:10px 12px;border-radius:14px;background:#f7f2f7;font-size:14.5px;font-weight:600}
 .verwijs .tegel{width:34px;height:34px;border-radius:10px}
