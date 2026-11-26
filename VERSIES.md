@@ -1,5 +1,9 @@
 # Versies
 
+## 1.1.3 (26-11-2026)
+
+- Het versienummer staat achter de css- en js-bestanden in `index.html` (`?v=1.1.3`). Na een update toont de browser meteen de nieuwe versie, in plaats van tot tien minuten de oude uit zijn geheugen.
+
 ## 1.1.2 (26-11-2026)
 
 Twee kleine punten uit de review van Iris (ernst laag):

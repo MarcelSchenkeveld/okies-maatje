@@ -33,4 +33,4 @@ Open daarna `http://localhost:8000`. Dubbelklikken op `index.html` werkt ook.
 
 ## Publicatie
 
-GitHub Pages vanaf de tak `main`, map `/`. Versies staan in `VERSIES.md`; het versienummer staat ook in `app.js` (`VERSIE`) en in de voettekst van de pagina.
+GitHub Pages vanaf de tak `main`, map `/`. Versies staan in `VERSIES.md`. Bij een nieuwe versie pas je het nummer op twee plekken aan: `VERSIE` in `app.js` (voor de voettekst) en `?v=` achter de vijf bestanden in `index.html`. Door dat laatste haalt elke browser na een update meteen de nieuwe bestanden op, in plaats van tot tien minuten de oude te tonen.
