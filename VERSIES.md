@@ -1,5 +1,10 @@
 # Versies
 
+## 1.1.1 (26-11-2026)
+
+- In een onderdeel staan de blokken in de volgorde o K I E S, net als in de leerroute: Spelregels ("Mag dit erin?") staat achteraan, na Evalueren. Het spoor bovenaan volgt dezelfde volgorde (besluit Marcel 26-11-2026).
+- In het blok Instrueren een verwijzing naar Spelregels: "Voordat je iets in je chatbot plakt: check bij Spelregels of het erin mag." Niet zichtbaar in de PDF.
+
 ## 1.1.0 (26-11-2026)
 
 Nieuwe vormgeving "Speelveld" (v0.3, ontwerp Iris, besluit Marcel 26-11-2026). Teksten, werking en opslag per tabblad zijn gelijk aan 1.0.0.
