@@ -1,0 +1,224 @@
+/* oKIES-maatje, thema v0.3 "Speelveld" (ontwerp Iris, 26-11-2026).
+   Laden ná stijl.css. Donker speelveld, lichte speelkaarten, de vijf oKIES-letters als speltegels.
+   Kleuren voor de aanpak (paars, blauw, roze) en de privacy (groen, oranje, rood) staan alleen op lichte kaarten. */
+
+:root{
+  --veld:#1b0c20;          /* speelveld, diep aubergine */
+  --veld2:#2b1433;
+  --tegel:#3b1d45;
+  --kaart:#fffdfc;
+  --inkt:#1d1022;
+  --zacht:#6c5b70;
+  --lijn:#eadfe8;
+  --teal:#00a3a6;          /* kleur van de methode (oKIES), naast de teal van het logo */
+  --tealdonker:#00787a;
+  --goud:#ffcf5c;
+  --display:"Roboto",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --schaduw:0 10px 30px rgba(10,0,14,.35);
+}
+
+/* ===== Het speelveld ===== */
+html{background:var(--veld)}
+body{font-family:var(--display);background:
+  radial-gradient(900px 500px at 85% -10%,rgba(230,0,126,.22),transparent 60%),
+  radial-gradient(700px 500px at -10% 30%,rgba(0,163,166,.16),transparent 60%),
+  var(--veld);background-attachment:fixed;color:var(--inkt)}
+.vbbalk{background:var(--tealdonker)}
+header{background:transparent;padding:14px 16px 4px}
+header h1{font-size:18px;font-weight:800;letter-spacing:-.01em}
+header p{color:#d9c8dd;font-size:13px}
+header .bm{width:40px;height:40px;border-radius:11px}
+header button.sec{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.35);box-shadow:none}
+.wrap{max-width:920px;padding-top:8px}
+footer{color:#a993ad}
+
+/* tekst die direct op het veld staat */
+#app>h2,#app>h3,#app>p,#app>.small,#app>label,.ondkop,.paginakop,.modi>h2,.modi>p{color:#f4ecf5}
+#app>.small,.ondkop .small{color:#c9b6cd}
+#app>p a,.ondkop a{color:#7fe3e4}
+h2{font-weight:900;letter-spacing:-.02em;font-size:clamp(24px,4.2vw,34px);line-height:1.15;color:var(--inkt)}
+h3{color:var(--inkt)}
+
+/* ===== Speltegels ===== */
+.tegel{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:44px;height:44px;border-radius:12px;background:linear-gradient(160deg,#4b2756,var(--tegel));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 3px 0 #12061a;color:#fff}
+.tegel img{position:absolute;top:5px;left:6px;width:15px;height:15px;filter:brightness(0) invert(1);opacity:.8}
+.tegel b{font-size:23px;font-weight:900;line-height:1;margin-top:5px}
+.tegel.t-o b{color:#5fe0e2;text-transform:lowercase}
+.tegel.groot{width:clamp(54px,14vw,84px);height:clamp(54px,14vw,84px);border-radius:clamp(14px,3vw,20px)}
+.tegel.groot b{font-size:clamp(30px,7.5vw,46px)}
+.tegel.groot img{width:clamp(16px,3.6vw,24px);height:clamp(16px,3.6vw,24px);top:8px;left:9px}
+
+/* ===== Start ===== */
+.hero{padding:18px 0 8px;text-align:center}
+.tegels{display:flex;justify-content:center;gap:clamp(6px,2vw,14px)}
+.tegelcel{display:flex;flex-direction:column;align-items:center;gap:6px}
+.tegelcel small{color:#cbb6cf;font-size:clamp(10.5px,2.6vw,13px);font-weight:600}
+.tegelcel:nth-child(odd) .tegel{transform:rotate(-3deg)}
+.tegelcel:nth-child(even) .tegel{transform:rotate(2.5deg) translateY(4px)}
+.herokop{font-size:clamp(22px,4.6vw,36px);font-weight:900;letter-spacing:-.02em;line-height:1.15;color:#fff;max-width:640px;margin:22px auto 6px}
+.startgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;margin-top:18px;align-items:stretch}
+@media(max-width:760px){.startgrid{grid-template-columns:1fr}}
+.leer{margin:0;border-radius:24px;padding:22px;color:#fff;background:
+  linear-gradient(150deg,rgba(0,163,166,.95),rgba(0,95,110,.95));box-shadow:var(--schaduw);position:relative;overflow:hidden}
+.leer::after{content:"";position:absolute;right:-40px;bottom:-40px;width:160px;height:160px;border-radius:40px;transform:rotate(18deg);background:rgba(255,255,255,.10)}
+.leer b:first-child{display:block;font-size:22px;font-weight:900;line-height:1.2;margin-bottom:8px;letter-spacing:-.01em}
+.leer button{background:#fff;color:var(--tealdonker);box-shadow:0 4px 0 rgba(0,0,0,.25);font-size:17px;padding:12px 20px;position:relative;z-index:1}
+.modi h2{font-size:22px;margin:4px 0 6px}
+.modi>p{font-size:15px;margin:0 0 12px}
+.big{grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:420px){.big{grid-template-columns:1fr}}
+.big button{background:var(--kaart);color:var(--inkt);border-radius:20px;padding:18px 16px 20px;font-size:21px;font-weight:900;letter-spacing:-.01em;
+  box-shadow:0 6px 0 #c9b6cf,var(--schaduw);border:0;transition:transform .12s}
+.big button span{color:var(--zacht);opacity:1;font-size:13.5px;font-weight:500;letter-spacing:0}
+.big button:hover{transform:translateY(-3px)}
+.big button:active{transform:translateY(3px);box-shadow:0 2px 0 #c9b6cf}
+
+/* ===== Speelkaarten (alle lichte vlakken) ===== */
+.card{background:var(--kaart);border-radius:22px;padding:18px;margin:16px 0;box-shadow:var(--schaduw);color:var(--inkt)}
+.card.white{border:0}
+.card.accent{border-left:0;background:var(--kaart);box-shadow:inset 6px 0 0 var(--m),var(--schaduw)}
+.card.vb{background:#e6f6f6;border-left:0;box-shadow:inset 6px 0 0 var(--teal),var(--schaduw)}
+.res{border:2px solid var(--lijn);border-left:2px solid var(--lijn);border-radius:16px;padding:14px;background:#fff}
+.warn{border-radius:14px;border-left-width:6px}
+.priv{border-radius:14px;padding:12px 14px}
+.prompt{border-radius:16px;border:2px dashed var(--teal);background:#fbffff}
+.uitleg{background:#eef8f8;border-left:0;border-radius:14px;padding:10px 14px;font-size:14.5px;color:#25494a}
+.uitleg b{color:var(--tealdonker);text-transform:uppercase;font-size:11.5px;letter-spacing:.06em}
+details summary{cursor:pointer;color:var(--tealdonker);font-weight:600}
+
+/* ===== Knoppen ===== */
+button{border-radius:14px;background:var(--inkt);box-shadow:0 4px 0 #000;transition:transform .08s,box-shadow .08s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+button.sec{background:#fff;color:var(--inkt);border:2px solid #d8c9db;box-shadow:0 4px 0 #d8c9db}
+button.sec:active{box-shadow:0 1px 0 #d8c9db}
+button.sel{outline:0;background:var(--inkt);color:#fff;border-color:var(--inkt);box-shadow:0 4px 0 #000}
+button.tl{background:var(--tealdonker);box-shadow:0 4px 0 #00494a}
+#app>.nav button.sec,.nav>button.sec,.nav span>button.sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.4);box-shadow:none}
+#app>.nav>button:not(.sec),#app>.nav span>button:not(.sec){background:#fff;color:var(--inkt);box-shadow:0 4px 0 #9b86a0}
+.schakel button.sec{background:transparent;color:#e9dcec;border-color:rgba(255,255,255,.35);box-shadow:none;font-size:12.5px}
+button:focus-visible,a:focus-visible,li:focus-visible{outline:3px solid var(--goud);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){button,.big button{transition:none}button:active,.big button:hover,.big button:active{transform:none}.tegelcel .tegel{transform:none!important}}
+
+/* ===== Onderdelen als levelkaarten ===== */
+.paginakop{display:flex;align-items:center;gap:14px;margin:6px 0 4px}
+.paginakop h2{margin:0;color:#fff;font-size:clamp(22px,4vw,30px)}
+.paginakop .tegel.groot{width:58px;height:58px}
+.paginakop .tegel.groot b{font-size:32px}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:700px){.list{grid-template-columns:1fr}}
+.list li{margin:0;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"nr nm" "nr st";gap:4px 14px;align-items:start;
+  padding:16px;border-radius:20px;border:2px dashed rgba(255,255,255,.28);background:rgba(255,255,255,.05);color:#f4ecf5;transition:transform .12s,background .12s}
+.list li:hover{border-color:rgba(255,255,255,.6);transform:translateY(-2px)}
+.list .nr{grid-area:nr;font-size:34px;font-weight:900;line-height:1;color:rgba(255,255,255,.35);letter-spacing:-.03em}
+.list .nm{grid-area:nm;min-width:0;font-size:16.5px;font-weight:800;line-height:1.3}
+.list .lu{display:block;margin-top:6px}
+.list .status{grid-area:st;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.list .status .small{color:inherit;opacity:.8}
+.list li .chip{background:rgba(255,255,255,.14)}
+.list li:has(.vink){border:0;background:var(--kaart);color:var(--inkt);box-shadow:var(--schaduw)}
+.list li:has(.vink) .nr{color:var(--teal)}
+.list li:has(.vink) .chip{background:var(--inkt)}
+.list .vink{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--g);color:#fff;font-size:13px}
+@media(prefers-reduced-motion:reduce){.list li,.list li:hover{transition:none;transform:none}}
+#app>.q{background:rgba(255,255,255,.06);border-radius:16px;padding:10px}
+#app>.q input{border-radius:12px;border:0}
+
+/* ===== Onderdeel: kop, spoor en vijf stations ===== */
+.ondkop{padding:4px 0 6px}
+.ondkop h2{color:#fff;margin:10px 0 6px;font-size:clamp(26px,5vw,38px)}
+.ondkop .chip{background:rgba(255,255,255,.16)}
+.spoor{display:flex;gap:8px;margin:16px 0 4px;overflow-x:auto;padding-bottom:4px}
+.spoor a{flex:1;min-width:58px;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#d8c6dc;font-size:12px;font-weight:600}
+.spoor a:hover .tegel{transform:translateY(-3px)}
+.spoor .tegel{transition:transform .12s}
+@media(prefers-reduced-motion:reduce){.spoor .tegel,.spoor a:hover .tegel{transition:none;transform:none}}
+.station{padding:20px 18px 22px}
+.sthead{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.sthead>span{display:flex;flex-direction:column;line-height:1.2}
+.stnaam{font-size:22px;font-weight:900;letter-spacing:-.01em;color:var(--inkt)}
+.sttitel{font-size:15px;font-weight:700;color:var(--zacht)}
+.stsub{font-size:13px;font-weight:500;color:var(--zacht)}
+.station h4{margin:20px 0 6px;font-size:16px;font-weight:800;padding-top:14px;border-top:2px dashed var(--lijn)}
+#st-o{background:var(--kaart)}
+.q{gap:8px 10px;background:#f7f2f7;border-radius:14px;padding:12px;margin:10px 0}
+.q b{font-weight:700}
+.q button{min-width:70px;padding:9px 16px}
+@media(max-width:640px){.q b{flex-basis:100%;min-width:0}}
+.lsk{grid-template-columns:96px repeat(3,auto);background:#f7f2f7;border-radius:14px;padding:8px 12px;margin:6px 0}
+.lsk button{min-width:46px}
+.kico{border-color:var(--teal)}
+
+/* pillen en chips: iets steviger */
+.pil{font-size:13px;padding:4px 12px;border-radius:999px}
+.chip{border-radius:8px;background:var(--inkt);font-size:11.5px}
+
+/* ===== Overzicht ===== */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{border-radius:20px;padding:14px 12px;color:#fff;box-shadow:var(--schaduw)}
+.stat b{display:block;font-size:clamp(36px,8vw,54px);font-weight:900;line-height:1;letter-spacing:-.03em}
+.stat span{font-size:13.5px;font-weight:700;opacity:.95}
+.tabel{background:var(--kaart);border-radius:22px;padding:8px 12px;box-shadow:var(--schaduw)}
+.sthead.op-veld .sttitel{color:#fff;font-size:22px;font-weight:900}
+
+/* ===== Leerroute ===== */
+.stappen{gap:6px;padding:4px 0 8px}
+.stappen a{border-bottom:0;border-radius:14px;padding:8px 2px;background:rgba(255,255,255,.06);color:#cbb6cf;font-weight:600}
+.stappen a img{filter:brightness(0) invert(1);opacity:.75}
+.stappen a.af{background:rgba(0,163,166,.28);color:#fff}
+.stappen a.nu{background:#fff;color:var(--inkt);font-weight:800;box-shadow:0 4px 0 #9b86a0}
+.stappen a.nu img{filter:none;opacity:1}
+#app>h2.lh{color:#fff}
+#app>h2.lh .kico{background:#fff}
+.card.white:has(.optie){counter-reset:optie}
+.optie{position:relative;padding:12px 14px 12px 52px;border-radius:14px;border:2px solid var(--lijn);box-shadow:0 3px 0 var(--lijn);font-weight:600}
+.optie::before{counter-increment:optie;content:counter(optie,upper-alpha);position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  width:28px;height:28px;border-radius:9px;background:#f1e9f2;color:var(--inkt);display:flex;align-items:center;justify-content:center;font-weight:900}
+.optie.goed{border-color:var(--g);box-shadow:0 3px 0 var(--g)}
+.optie.goed::before{background:var(--g);color:#fff}
+.optie.fout{border-color:var(--o);box-shadow:0 3px 0 var(--o)}
+.optie.fout::before{background:var(--o);color:#1a1a1a}
+.feedback{border-radius:14px}
+.nuj{border:0;box-shadow:inset 0 0 0 3px var(--m),var(--schaduw)}
+
+/* ===== Afdrukken: de PDF blijft zoals in 1.0.0 ===== */
+@media print{
+  html,body{background:#fff!important;color:#1a1a1a}
+  .hero,.spoor,.stats,.schakel{display:none!important}
+  #app>h2,#app>h3,#app>p,#app>.small,.ondkop,.paginakop,.paginakop h2,.ondkop h2,.sthead.op-veld .sttitel{color:#1a1a1a!important}
+  .card,.tabel,.stat,.list li{box-shadow:none!important;background:#fff!important}
+  .card.accent{border-left:6px solid var(--m)}
+  .tegel{box-shadow:none;background:#663366}
+  header .bm{border:1px solid #ddd}
+}
+
+/* ===== Verfijning na de eerste kijkronde ===== */
+.sthead .tegel img{display:none}
+.sthead .tegel b{margin-top:0}
+.paginakop .tegel.groot{width:64px;height:64px;border-radius:16px}
+.paginakop .tegel.groot b{font-size:34px;margin-top:6px}
+.paginakop .tegel.groot img{width:17px;height:17px;top:6px;left:7px}
+.spoor{position:relative;gap:0;justify-content:space-between;max-width:560px}
+.spoor::before{content:"";position:absolute;left:34px;right:34px;top:31px;height:4px;border-radius:2px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 10px,transparent 10px 18px)}
+.spoor a{position:relative;z-index:1;flex:0 0 auto;min-width:68px}
+.spoor .tegel{width:62px;height:62px;border-radius:16px}
+.spoor .tegel b{font-size:32px;margin-top:8px}
+.spoor .tegel img{width:16px;height:16px;top:6px;left:7px}
+@media(max-width:420px){.spoor a{min-width:0}.spoor .tegel{width:54px;height:54px}.spoor::before{top:27px;left:27px;right:27px}}
+#app{color:#f4ecf5}
+#app>ul,#app>ol,#app>div:not([class]){color:#f4ecf5}
+.card,.res,.boom .bv,.tabel,.optie,.feedback,.priv,.warn,.prompt,.q,.lsk{color:var(--inkt)}
+#app b,#app strong{color:inherit}
+#app b.nujk{color:#fff}
+#app>.nav .small{color:#c9b6cd}
+#app>.boom .tak{color:#c9b6cd}
+.card .boom .tak{color:var(--zacht)}
+header .in{flex-wrap:nowrap}
+header .htitel{min-width:0}
+@media(max-width:480px){header p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+@media print{header p{color:#6b6b6b!important}.card.accent{border-radius:8px}.sthead.op-veld .tegel{display:none}}
+.stappen a img[src*="beeldmerk"]{filter:none;opacity:1;border-radius:6px}
+/* Afdrukken: de kleur van aanpak, leeruitkomst en privacy draagt betekenis; ook zonder "achtergrondafbeeldingen" in het printvenster afdrukken */
+@media print{.pil,.chip,.priv{-webkit-print-color-adjust:exact;print-color-adjust:exact}}

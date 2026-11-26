@@ -1,5 +1,17 @@
 # Versies
 
+## 1.1.0 (26-11-2026)
+
+Nieuwe vormgeving "Speelveld" (v0.3, ontwerp Iris, besluit Marcel 26-11-2026). Teksten, werking en opslag per tabblad zijn gelijk aan 1.0.0.
+
+- `thema.css` toegevoegd, geladen na `stijl.css`: donker speelveld, lichte speelkaarten, de vijf letters o K I E S als speltegels.
+- Startscherm met de tegels in plaats van het logo, en "Leer de methode" naast de keuze voor StudentStart of startdocument.
+- Onderdelenlijst als levelkaarten met nummer, naam met leeruitkomst en status.
+- Onderdeel met een spoor bovenaan (o K S I E, de volgorde van de blokken) en vijf blokken met elk hun tegel; de drie vragen staan in het blok Kiezen.
+- Overzicht met drie tellers (zelf, samen met AI, uitbesteed).
+- De PDF blijft wit en zakelijk; de kleur van aanpak, leeruitkomst en privacy komt nu ook mee als de printoptie voor achtergronden uit staat.
+- Rustige animaties, uit bij Beweging beperken.
+
 ## 1.0.0 (26-11-2026)
 
 Eerste publieke versie, voor de workshop AI van CMC jaar 4 op 1 december 2026. Gebaseerd op de klikbare schets v0.5 (26-11-2026), met dezelfde functies:
