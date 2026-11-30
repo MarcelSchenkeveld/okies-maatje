@@ -1,5 +1,20 @@
 # Versies
 
+## 1.1.6 (30-11-2026)
+
+Een onderdeel opknippen in eigen stappen (vraag Merel, besluit Marcel 30-11-2026):
+
+- In elk onderdeel staat bij Ontleden een veld "Is dit onderdeel groot? Knip het op in je eigen stappen." met de knop "Knip dit onderdeel op: + stap". Daaronder staan de stappen die je al toevoegde, als links.
+- Zo'n deelstap staat in de lijst direct onder zijn onderdeel, ingesprongen met een verbindingslijn, en krijgt een nummer als 03.1. Het onderdeel zelf staat dan over de hele breedte. De naam begint met de korte naam van het onderdeel, bijvoorbeeld "Externe analyse: trends ordenen".
+- Een deelstap werkt als een eigen stap uit 1.1.5: geen standaardadvies, geen rol vooraf, alleen "Waarom deze keuze?". Vorige en Volgende lopen via de deelstappen; in het overzicht, de PDF en "Kopieer als tekst" staat hij ingesprongen onder zijn onderdeel.
+- Het veld onderaan de lijst blijft voor losse stappen; die staan achteraan en tellen door (11, 12 ...). De uitleg bij de lijst verwijst naar het nieuwe veld.
+- In het voorbeeld zie je alleen de onderdelen van de voorbeeldstudent, niet je eigen stappen.
+- Bij een eigen stap of deelstap staat geen leeg uitklapblok "Criterium" meer.
+- PDF: het knipveld wordt niet afgedrukt, en niet-gekozen kaarten in de lijst zijn op papier weer leesbaar (donkere tekst; die was wit op wit).
+- Bekend, voor Iris: heeft een onderdeel in de rechterkolom deelstappen (bijvoorbeeld 02), dan staat het onderdeel ervoor op brede schermen alleen op zijn rij.
+- Keuzes bij eigen stappen worden voortaan bewaard per stap in plaats van per plek in de lijst. Keuzes bij losse eigen stappen uit een ouder tabblad komen niet mee.
+- Versienummer achter de bestanden naar `?v=1.1.6`.
+
 ## 1.1.5 (30-11-2026)
 
 Vier kleine punten uit de oefening van Merel in 1.1.4 (besluit Marcel 30-11-2026):

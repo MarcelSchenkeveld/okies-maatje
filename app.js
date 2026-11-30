@@ -13,11 +13,11 @@ function go(s,extra){Object.assign(st,extra||{});if(s==='ond')laad();render(s);w
 function pil(a,adv){return `<span class="pil ${a} ${adv?'adv':''}">${NAAM[a]}</span>`}
 function chips(l){return l.map(x=>`<span class="chip">${x}</span>`).join('')}
 function vbOnd(){return st.vb?VB[st.sj].ond[st.i]:null}
-function laad(){const v=vbOnd();st.keuze=null;st.rol=null;st.q={};st.p=[];if(!st.vb){const c=D().ond[st.i];if(c){st.keuze=c.keuze||null;st.rol=c.rol||null;st.q=Object.assign({},c.q||{});st.p=(c.p||[]).slice()}return}if(!v)return;
+function laad(){const v=vbOnd();st.keuze=null;st.rol=null;st.q={};st.p=[];if(!st.vb){const c=D().ond[OND()[st.i].id];if(c){st.keuze=c.keuze||null;st.rol=c.rol||null;st.q=Object.assign({},c.q||{});st.p=(c.p||[]).slice()}return}if(!v)return;
  st.q=v.k==='zelf'?{a:'ja',b:'nee'}:v.k==='samen'?{a:'ja',b:'ja'}:{a:'nee',c:'ja'};
  st.keuze=v.k;st.rol=v.r||null;st.q.Leren=v.l;st.q.Snelheid=v.s;st.q.Kwaliteit=v.q;st.p=v.p.slice()}
 function privStand(o){const p=st.p;if(p[1]==='ja')return'R';if(p[0]==='ja')return'O';if(p[0]==='nee'&&p[1]==='nee')return'G';return o[7]}
-function vm(){const sj=S[st.sj],o=sj.ond[st.i],v=vbOnd();
+function vm(){const sj=S[st.sj],o=OND()[st.i],v=vbOnd();
  const m={onderdeel:lc(o[0]),product:sj.product,criteriumtekst:o[1].map(x=>LU[x]).join(' ')};
  if(st.vb){m.projectzin=VB[st.sj].velden[0];m.onderwerp=VB[st.sj].onderwerp;Object.assign(m,(v&&v.f)||{})}
  else{const d=D(),z=(d.velden[0]||'').trim(),t=(d.velden[1]||'').trim();if(z){m.projectzin=z;m.onderwerp=z}if(st.sj==='studentstart'&&t)m['theorie of model']=t}
@@ -45,10 +45,10 @@ function render(s){if(s==='ond'&&!st.vb)bewaarOnd();bewaar();const A=document.ge
  <div class="card accent">Waarom vragen we dit? De app vult hiermee alvast de prompts in die je per onderdeel krijgt. Dit komt dus in een chatbot terecht. Schrijf het zo dat het in een chatbot mag: geen naam van je opdrachtgever, geen interne cijfers.</div>
  <div class="nav"><button class="sec" onclick="go('start')">Terug</button><button onclick="go('lijst')">Naar de onderdelen</button></div>`;return}
  if(s==='lijst'){A.innerHTML=`<div class="paginakop">${TEGEL('o','groot')}<h2>Ontleden: de onderdelen van je ${sj.naam}</h2></div><p>${sj.kern}</p>${U('lijst')}<p class="small">${st.vb?'Gekleurd: de keuze van de voorbeeldstudent. Licht: het standaardadvies, als de student daarvan afweek.':'Je hoeft niet alles vandaag. Begin bij het onderdeel waar je nu aan werkt. De pil is het standaardadvies; jij kiest.'}</p>
- <ul class="list">${sj.ond.map((o,i)=>{const c=D().ond[i],v=st.vb?VB[st.sj].ond[i]:(c&&c.keuze?{k:c.keuze,r:c.rol}:null);return `<li tabindex="0" role="button" onclick="go('ond',{i:${i}})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('ond',{i:${i}})}"><span class="nr">${String(i+1).padStart(2,'0')}</span><span class="nm">${esc(o[0])}<span class="lu">${chips(o[1])}</span></span><span class="status">${v?'<span class="vink">✓</span> '+pil(v.k)+(v.r?` <span class="small">${v.r}</span>`:'')+(o[2]&&v.k!==o[2]?' '+pil(o[2],1):''):(o[2]?pil(o[2]):'')}</span></li>`}).join('')}</ul>
+ <ul class="list">${OND().map((o,i)=>{const c=D().ond[o.id],v=st.vb?VB[st.sj].ond[i]:(c&&c.keuze?{k:c.keuze,r:c.rol}:null);return `<li class="${o.bij!=null?'deel':(heeftDeel(i)?'heeftdeel':'')}" tabindex="0" role="button" onclick="go('ond',{i:${i}})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('ond',{i:${i}})}"><span class="nr">${nr(i)}</span><span class="nm">${esc(o[0])}<span class="lu">${chips(o[1])}</span></span><span class="status">${v?'<span class="vink">✓</span> '+pil(v.k)+(v.r?` <span class="small">${v.r}</span>`:'')+(o[2]&&v.k!==o[2]?' '+pil(o[2],1):''):(o[2]?pil(o[2]):'')}</span></li>`}).join('')}</ul>
  ${st.vb?'':`<div class="q"><input type="text" id="nieuwestap" placeholder="Eigen stap, bijvoorbeeld: expertinterview voorbereiden" onkeydown="if(event.key==='Enter')eigenStap()" style="flex:1;min-width:200px"> <button class="sec" onclick="eigenStap()">+ Eigen stap toevoegen</button></div>`}
  <div class="nav"><button class="sec" onclick="go('project')">Terug</button><button onclick="go('overzicht')">Naar het overzicht</button></div>`;return}
- if(s==='ond'){const o=sj.ond[st.i],k=st.keuze,wc=o[1].includes('WC1'),v=vbOnd();
+ if(s==='ond'){const o=OND()[st.i],k=st.keuze,wc=o[1].includes('WC1'),v=vbOnd();
  const jn=(key,vraag)=>`<div class="q"><b>${vraag}</b>${['ja','nee'].map(a=>`<button class="sec ${st.q[key]===a?'sel':''}" onclick="kies('${key}','${a}')">${a}</button>`).join('')}</div>`;
  const boom=jn('a','1. Leren: moet je dit zelf kunnen, of zit hier je leerdoel?')+(st.q.a==='ja'?jn('b','2. Wil je hulp bij het leren: uitleg, oefening of feedback?'):'')+(st.q.a==='nee'?jn('c','2. Wordt het met AI beter of sneller, én kun je het resultaat zelf controleren?'):'');
  const rb=r=>`<button class="sec ${st.rol===r?'sel':''}" style="padding:3px 10px;margin:3px" onclick="st.rol=st.rol==='${r}'&&st.keuze==='zelf'?null:'${r}';render('ond')">${r}</button>`;
@@ -61,11 +61,11 @@ function render(s){if(s==='ond'&&!st.vb)bewaarOnd();bewaar();const A=document.ge
  <label class="small"><br>Waarom deze keuze? (één regel; dit is later je onderbouwing)${st.vb?ta(v?v.w:'',''):tb('w',cur().w||'','')}</label></div>`:'';
  const rol=st.rol,ps=privStand(o);
  const pv=(n,vraag)=>`<div class="q"><b>${vraag}</b>${['ja','nee'].map(a=>`<button class="sec ${st.p[n]===a?'sel':''}" onclick="st.p[${n}]='${a}';render('ond')">${a}</button>`).join('')}</div>`;
- A.innerHTML=`<div class="ondkop"><p class="small"><a href="#" onclick="go('lijst');return false">Onderdelen</a> › ${st.i+1} van ${sj.ond.length}</p>
+ A.innerHTML=`<div class="ondkop"><p class="small"><a href="#" onclick="go('lijst');return false">Onderdelen</a> › ${plek(st.i)}</p>
  <div class="schakel"><button class="sec" onclick="st.uitleg=!st.uitleg;render('ond')">Uitleg bij elke stap: ${st.uitleg?'aan':'uit'}</button></div><h2>${esc(o[0])}</h2><p>${chips(o[1])}</p>
  <nav class="spoor" aria-label="Stappen in dit onderdeel">${['o','K','I','E','S'].map(l=>`<a href="#st-${l.toLowerCase()}" onclick="document.getElementById('st-${l.toLowerCase()}').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return false">${TEGEL(l)}<span>${STAP[l][1]}</span></a>`).join('')}</nav></div>
  ${v?`<div class="card vb"><b>Voorbeeld.</b> Zo heeft de verzonnen student dit onderdeel ingevuld. Klik gerust andere antwoorden aan om te zien wat er verandert.</div>`:''}
- <div class="card station" id="st-o">${STKOP('o','',`Onderdeel ${st.i+1} van ${sj.ond.length}`)}<b>Wat de assessor hier wil zien.</b> ${o[4]}<br><b>Wat van jou moet zijn.</b> ${o[5]}<br><b>Risico.</b> ${o[6]}<details class="small"><summary>Criterium</summary>${o[1].map(x=>LU[x]).join('<br>')}</details>${U('kop')}</div>
+ <div class="card station" id="st-o">${STKOP('o','',plek(st.i))}<b>Wat de assessor hier wil zien.</b> ${o[4]}<br><b>Wat van jou moet zijn.</b> ${o[5]}<br><b>Risico.</b> ${o[6]}${o[1].length?`<details class="small"><summary>Criterium</summary>${o[1].map(x=>LU[x]).join('<br>')}</details>`:''}${U('kop')}${knipVeld(o)}</div>
  ${wc?'<div class="warn"><b>WC1: originaliteit.</b> AI maakt ideeën snel gemiddeld. Bedenk eerst zelf je oplossingsrichting; gebruik AI daarna om aan te vullen of aan te vallen, niet om te bedenken.</div>':''}
  <div class="card white station" id="st-k">${STKOP('K')}${U('kiezen')}<details class="small"><summary>Bekijk de hele beslisboom</summary>${BOOM(st.q)}</details>${boom}${res}
  <h4>De drie vragen</h4><p class="small">Vergeleken met dit onderdeel zonder AI.</p>${U('drie')}
@@ -77,12 +77,12 @@ function render(s){if(s==='ond'&&!st.vb)bewaarOnd();bewaar();const A=document.ge
  <div class="card white station" id="st-s">${STKOP('S','Mag dit erin?')}${U('spelregels')}
  ${pv(0,'Werk je hier met vertrouwelijke gegevens van je opdrachtgever (interne cijfers, documenten)?')}${pv(1,'Met persoonsgegevens van respondenten, experts of klanten?')}${pv(2,'Weet je welke afspraken je opdrachtgever over AI heeft?')}
  <div class="priv ${ps}"><b>${{G:'Groen: mag erin.',O:'Oranje: zet de echte gegevens niet in de chatbot; beschrijf ze in eigen woorden of anonimiseer eerst.',R:'Rood: geen persoonsgegevens van respondenten, experts of klanten in een chatbot. Anonimiseer eerst, of doe dit deel zelf.'}[ps]}</b>${st.p[2]==='nee'?'<br>Vraag je opdrachtgever welke afspraken er over AI zijn, en meld je AI-gebruik (transparantie).':''}<br><span class="small">Je gebruikt je eigen chatbot. Deze spelregels gelden voor elke tool.</span></div></div>
- <div class="nav"><button class="sec" onclick="go('ond',{i:Math.max(0,st.i-1)})">Vorige</button><button class="sec" onclick="go('lijst')">Onderdelen</button>${st.i<sj.ond.length-1?`<button onclick="go('ond',{i:st.i+1})">Volgende</button>`:`<button onclick="go('overzicht')">Overzicht</button>`}</div>`;return}
+ <div class="nav"><button class="sec" onclick="go('ond',{i:Math.max(0,st.i-1)})">Vorige</button><button class="sec" onclick="go('lijst')">Onderdelen</button>${st.i<OND().length-1?`<button onclick="go('ond',{i:st.i+1})">Volgende</button>`:`<button onclick="go('overzicht')">Overzicht</button>`}</div>`;return}
  if(s==='overzicht'){const rij=rijen(),n=k=>rij.filter(([r])=>r.k===k).length,rg=regels();
  const min=rij.filter(([r,o])=>r.l==='−'&&(o[1].includes('KB1')||o[1].includes('WC1')));
  A.innerHTML=`<h2>Overzicht: ${sj.naam}</h2>
  <p class="small">${kopregel()}</p>
- ${rij.length?`<div class="stats" aria-hidden="true"><div class="stat zelf"><b>${n('zelf')}</b><span>zelf</span></div><div class="stat samen"><b>${n('samen')}</b><span>samen met AI</span></div><div class="stat uit"><b>${n('uit')}</b><span>uitbesteed</span></div></div><div class="tabel"><table><tr><th>Onderdeel</th><th>Aanpak</th><th>Rol</th><th>L</th><th>S</th><th>K</th><th>Waarom</th></tr>${rij.map(([r,o])=>`<tr><td>${esc(o[0])}</td><td>${pil(r.k)}</td><td data-l="Rol: ">${r.r||''}</td><td data-l="Leren ">${r.l||''}</td><td data-l="Snelheid ">${r.s||''}</td><td data-l="Kwaliteit ">${r.q||''}</td><td data-l="Waarom: ">${esc(r.w||'')}${r.a?'<br><span class="small">Afwijking van het advies: '+esc(r.a)+'</span>':''}</td></tr>`).join('')}</table></div>
+ ${rij.length?`<div class="stats" aria-hidden="true"><div class="stat zelf"><b>${n('zelf')}</b><span>zelf</span></div><div class="stat samen"><b>${n('samen')}</b><span>samen met AI</span></div><div class="stat uit"><b>${n('uit')}</b><span>uitbesteed</span></div></div><div class="tabel"><table><tr><th>Onderdeel</th><th>Aanpak</th><th>Rol</th><th>L</th><th>S</th><th>K</th><th>Waarom</th></tr>${rij.map(([r,o])=>`<tr${o.bij!=null?' class="deel"':''}><td>${o.bij!=null?'↳ ':''}${esc(o[0])}</td><td>${pil(r.k)}</td><td data-l="Rol: ">${r.r||''}</td><td data-l="Leren ">${r.l||''}</td><td data-l="Snelheid ">${r.s||''}</td><td data-l="Kwaliteit ">${r.q||''}</td><td data-l="Waarom: ">${esc(r.w||'')}${r.a?'<br><span class="small">Afwijking van het advies: '+esc(r.a)+'</span>':''}</td></tr>`).join('')}</table></div>
  <div class="card accent"><b>Patroon.</b> Je deed ${n('zelf')} ${n('zelf')===1?'onderdeel':'onderdelen'} zelf, ${n('samen')} samen met AI en ${n('uit')} uitbesteed. ${min.length?'Bij '+min.map(([r,o])=>esc(o[0])).join(' en ')+' staat leren op min, terwijl daar je beoordeling zit (KB1 of WC1). Kun je dat in het assessment uitleggen?':'Bij geen enkel KB1- of WC1-onderdeel staat leren op min.'} Een spiegel, geen oordeel.</div>`:'<div class="card accent">Je hebt nog bij geen enkel onderdeel een keuze gemaakt. Ga terug naar de onderdelen en begin bij het onderdeel waar je nu aan werkt.</div>'}
  <h3 class="sthead op-veld">${TEGEL('S')}<span><span class="sttitel">Je werkwijze in vijf regels</span></span></h3>
  <div class="card white">${REGELS.map((l,i)=>`<label>${l}${st.vb?`<textarea rows="${Math.max(2,Math.ceil(rg[i].length/85))}">${esc(rg[i])}</textarea>`:tb('r:'+i,rg[i],'')}</label>`).join('')}</div>
@@ -90,7 +90,7 @@ function render(s){if(s==='ond'&&!st.vb)bewaarOnd();bewaar();const A=document.ge
  <div class="nav"><button class="sec" onclick="go('lijst')">Terug</button><span><button class="sec" onclick="kopieer(overzichtTekst(),this,true)">Kopieer als tekst</button> <button onclick="opgeslagen=JSON.stringify(DATA);voorPrint();window.print()">Opslaan als PDF</button></span></div>`;}}
 function kies(key,a){st.q[key]=a;if(key==='a'){delete st.q.b;delete st.q.c;st.keuze=null;st.rol=null}
  if(key==='b')st.keuze=a==='ja'?'samen':'zelf';if(key==='c')st.keuze=a==='ja'?'uit':'zelf';
- if(key!=='a'){const o=S[st.sj].ond[st.i];st.rol=st.keuze==='zelf'||!o[2]?null:(ROL[st.keuze].includes(o[3])?o[3]:ROL[st.keuze][0])}
+ if(key!=='a'){const o=OND()[st.i];st.rol=st.keuze==='zelf'||!o[2]?null:(ROL[st.keuze].includes(o[3])?o[3]:ROL[st.keuze][0])}
  render('ond')}
 // ===== Eigen invoer: bewaren per tabblad (sessionStorage, besluit 18-11-2026) =====
 const SK='okies-maatje-v1',BASIS={studentstart:S.studentstart.ond.length,startdocument:S.startdocument.ond.length};
@@ -99,11 +99,33 @@ const leeg=()=>({velden:['',''],ond:{},extra:[],regels:['','','','','']});
 let DATA=null,opgeslagen='';
 try{DATA=JSON.parse(sessionStorage.getItem(SK)||'null')}catch(e){DATA=null}
 if(!DATA||!DATA.studentstart||!DATA.startdocument)DATA={studentstart:leeg(),startdocument:leeg(),m:null};
-const mkStap=t=>[t,[],null,'feedbackgever','Je eigen stap: wat moet hier straks liggen?','Bepaal zelf wat hier van jou moet zijn.','Let op de privacycheck en op verzonnen bronnen en cijfers.','G'];
-['studentstart','startdocument'].forEach(k=>(DATA[k].extra||[]).forEach(t=>S[k].ond.push(mkStap(t))));
+// Eigen stappen (1.1.6): een deelstap ({t,bij}) hoort bij een onderdeel en staat er direct onder; een losse stap (tekst) staat achteraan.
+// Keuzes worden bewaard per id: het nummer van het onderdeel, of 'x'+plaats in extra voor een eigen stap.
+const BASE={studentstart:S.studentstart.ond.slice(),startdocument:S.startdocument.ond.slice()};
+BASE.studentstart.forEach((o,i)=>o.id=i);BASE.startdocument.forEach((o,i)=>o.id=i);
+const kort=n=>n.replace(/\s*\([^)]*\)/g,'').trim();
+function mkStap(k,e,n){const deel=e&&typeof e==='object',t=deel?e.t:e;
+ const o=[deel?kort(BASE[k][e.bij][0])+': '+t:t,[],null,'feedbackgever','Je eigen stap: wat moet hier straks liggen?','Bepaal zelf wat hier van jou moet zijn.','Let op de privacycheck en op verzonnen bronnen en cijfers.','G'];
+ o.id='x'+n;o.bij=deel?e.bij:null;return o}
+function bouw(k){const ex=DATA[k].extra||[],uit=[];
+ BASE[k].forEach((o,i)=>{uit.push(o);ex.forEach((e,n)=>{if(e&&typeof e==='object'&&e.bij===i)uit.push(mkStap(k,e,n))})});
+ ex.forEach((e,n)=>{if(!(e&&typeof e==='object'))uit.push(mkStap(k,e,n))});S[k].ond=uit}
+function OND(){return st.vb?BASE[st.sj]:S[st.sj].ond}
+const heeftDeel=i=>{const l=OND();return l[i].bij==null&&l[i+1]&&l[i+1].bij===l[i].id};
+// nummer in de lijst: onderdelen en losse stappen 01, 02 ...; een deelstap 03.1, 03.2 ...
+function nr(i){const l=OND(),o=l[i],p=x=>String(x).padStart(2,'0');
+ if(o.bij!=null)return p(o.bij+1)+'.'+l.slice(0,i+1).filter(x=>x.bij===o.bij).length;
+ return p(l.slice(0,i+1).filter(x=>x.bij==null).length)}
+function plek(i){const l=OND(),o=l[i];
+ return o.bij!=null?`Deelstap ${nr(i)} bij onderdeel ${o.bij+1}`:`Onderdeel ${+nr(i)} van ${l.filter(x=>x.bij==null).length}`}
+function knipVeld(o){if(st.vb||typeof o.id!=='number')return '';const l=OND(),d=l.filter(x=>x.bij===o.id);
+ return `<div class="knip"><b>Is dit onderdeel groot? Knip het op in je eigen stappen.</b>
+ <div class="q"><input type="text" id="knipstap" placeholder="bijvoorbeeld: trends ordenen" onkeydown="if(event.key==='Enter')knipStap()" style="flex:1;min-width:180px"> <button class="sec" onclick="knipStap()">Knip dit onderdeel op: + stap</button></div>
+ ${d.length?`<p class="small">Je stappen bij dit onderdeel (in de lijst direct eronder): ${d.map(x=>`<a href="#" onclick="go('ond',{i:${l.indexOf(x)}});return false">${esc(x[0])}</a>`).join(' · ')}</p>`:''}</div>`}
+['studentstart','startdocument'].forEach(bouw);
 if(DATA.m)Object.assign(st.m,DATA.m);
 function D(){return DATA[st.sj]}
-function cur(){const d=D();return d.ond[st.i]||(d.ond[st.i]={})}
+function cur(){const d=D(),id=OND()[st.i].id;return d.ond[id]||(d.ond[id]={})}
 function bewaar(){DATA.m=st.m;try{sessionStorage.setItem(SK,JSON.stringify(DATA))}catch(e){}}
 function bewaarOnd(){const c=cur();c.keuze=st.keuze;c.rol=st.rol;c.q=Object.assign({},st.q);c.p=st.p.slice()}
 function tb(b,v,ph){return `<textarea data-b="${b}" rows="${Math.max(2,Math.ceil(String(v).length/70))}" placeholder="${esc(ph)}">${esc(v)}</textarea>`}
@@ -111,10 +133,12 @@ function tv(n,v,ph){return st.vb?ta(v,ph):tb('v:'+n,v,ph)}
 document.addEventListener('input',e=>{const b=e.target&&e.target.dataset?e.target.dataset.b:null;if(b&&!st.vb){const d=D(),[k,n]=b.split(':');
  if(k==='v')d.velden[+n]=e.target.value;else if(k==='r'){d.regels[+n]=e.target.value;if(n==='0')d.r1eigen=e.target.value.trim()!==''}else cur()[k]=e.target.value}bewaar()});
 function eigenStap(){const el=document.getElementById('nieuwestap'),t=(el&&el.value||'').trim();if(!t)return;
- D().extra.push(t);S[st.sj].ond.push(mkStap(t));bewaar();render('lijst')}
+ D().extra.push(t);bouw(st.sj);bewaar();render('lijst')}
+function knipStap(){const el=document.getElementById('knipstap'),t=(el&&el.value||'').trim();if(!t)return;
+ D().extra.push({t,bij:OND()[st.i].id});bouw(st.sj);bewaar();render('ond')}
 function rijen(){const sj=S[st.sj];
- if(st.vb)return VB[st.sj].ond.map((r,i)=>[r,sj.ond[i]]);
- return sj.ond.map((o,i)=>{const c=D().ond[i];if(!c||!c.keuze)return null;const q=c.q||{};
+ if(st.vb)return VB[st.sj].ond.map((r,i)=>[r,BASE[st.sj][i]]);
+ return OND().map((o,i)=>{const c=D().ond[o.id];if(!c||!c.keuze)return null;const q=c.q||{};
   return [{k:c.keuze,r:c.rol,l:q.Leren,s:q.Snelheid,q:q.Kwaliteit,w:c.w||'',a:o[2]&&c.keuze!==o[2]?(c.a||''):''},o]}).filter(Boolean)}
 function regels(){if(st.vb)return VB[st.sj].regels;const d=D();
  if(!d.r1eigen){const ai=rijen().filter(([r])=>r.k!=='zelf');
@@ -124,7 +148,7 @@ function kopregel(){const v=st.vb?VB[st.sj].velden:D().velden,a=(v[0]||'').trim(
  return st.sj==='startdocument'?(a?'Project: '+esc(a):'Project: nog niet ingevuld'):(a?'Uiting: '+esc(a):'Uiting: nog niet ingevuld')+(b?' · Theorie: '+esc(b):'')}
 function overzichtTekst(){const sj=S[st.sj],rij=rijen(),rg=regels(),t=[];
  t.push('oKIES-maatje: overzicht '+sj.naam);t.push(kopregel().replace(/&lt;/g,'<').replace(/&quot;/g,'"').replace(/&amp;/g,'&'));t.push('');
- rij.forEach(([r,o])=>{t.push('- '+o[0]+': '+NAAM[r.k]+(r.r?' (rol: '+r.r+')':'')+'. Leren '+(r.l||'?')+', snelheid '+(r.s||'?')+', kwaliteit '+(r.q||'?')+'.'+(r.w?' Waarom: '+r.w:'')+(r.a?' Afwijking van het advies: '+r.a:''))});
+ rij.forEach(([r,o])=>{t.push((o.bij!=null?'  - ':'- ')+o[0]+': '+NAAM[r.k]+(r.r?' (rol: '+r.r+')':'')+'. Leren '+(r.l||'?')+', snelheid '+(r.s||'?')+', kwaliteit '+(r.q||'?')+'.'+(r.w?' Waarom: '+r.w:'')+(r.a?' Afwijking van het advies: '+r.a:''))});
  if(!rij.length)t.push('(nog geen keuzes gemaakt)');
  t.push('');t.push('Werkwijze in vijf regels');REGELS.forEach((l,i)=>t.push(l.replace(' (vooringevuld uit je keuzes)','')+': '+(rg[i]||'')));
  return t.join('\n')}
@@ -137,6 +161,6 @@ window.addEventListener('beforeunload',e=>{if(heeftInvoer()&&JSON.stringify(DATA
 function voorPrint(){document.querySelectorAll('.printtekst').forEach(x=>x.remove());
  document.querySelectorAll('#app textarea').forEach(t=>{const d=document.createElement('div');d.className='printtekst';d.textContent=t.value.trim()||'(niet ingevuld)';t.after(d)})}
 window.addEventListener('beforeprint',voorPrint);
-const VERSIE='1.1.5';
+const VERSIE='1.1.6';
 document.getElementById('versie').textContent=VERSIE;
 render('start');

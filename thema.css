@@ -122,6 +122,16 @@ button:focus-visible,a:focus-visible,li:focus-visible{outline:3px solid var(--go
 .list li:has(.vink) .chip{background:var(--inkt)}
 .list .vink{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--g);color:#fff;font-size:13px}
 @media(prefers-reduced-motion:reduce){.list li,.list li:hover{transition:none;transform:none}}
+/* 1.1.6: deelstappen staan over de hele breedte direct onder hun onderdeel, iets ingesprongen */
+.list li.heeftdeel{grid-column:1/-1}
+.list li.deel{grid-column:1/-1;margin-left:34px;position:relative;padding-top:12px;padding-bottom:12px}
+.list li.deel::before{content:'';position:absolute;left:-22px;top:-12px;bottom:50%;width:16px;border-left:2px solid rgba(255,255,255,.35);border-bottom:2px solid rgba(255,255,255,.35);border-bottom-left-radius:8px}
+.list li.deel .nr{font-size:22px}
+@media(max-width:700px){.list li.deel{margin-left:22px}.list li.deel::before{left:-16px;width:11px}}
+.knip{margin-top:14px;padding-top:12px;border-top:2px dashed var(--lijn)}
+.knip .q{margin:8px 0 4px}
+.tabel tr.deel td:first-child{padding-left:18px;font-weight:600}
+@media print{.knip{display:none}.list li.deel::before{border-color:#bbb}.list li{color:#1a1a1a!important;border:1px solid #ccc!important}.list li .nr{color:#999!important}}
 #app>.q{background:rgba(255,255,255,.06);border-radius:16px;padding:10px}
 #app>.q input{border-radius:12px;border:0}
 
