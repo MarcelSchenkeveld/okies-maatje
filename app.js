@@ -33,9 +33,9 @@ function render(s){if(s==='ond'&&!st.vb)bewaarOnd();bewaar();const A=document.ge
  if(s==='start'){document.getElementById('sub').textContent='Kies per onderdeel hoe je AI inzet, en verantwoord het.';
  A.innerHTML=`<section class="hero"><div class="tegels" role="img" aria-label="oKIES: ontleden, kiezen, instrueren, evalueren, spelregels">${['o','K','I','E','S'].map(l=>`<span class="tegelcel">${TEGEL(l,'groot')}<small>${STAP[l][1]}</small></span>`).join('')}</div><p class="herokop">Kies per onderdeel hoe je AI inzet, en verantwoord het.</p></section><div class="startgrid"><div class="leer"><b>Nieuw met oKIES? Begin hier.</b> Neem een opdracht waar je mee aan de slag wilt, en leer in acht korte stappen hoe je AI daarbij bewust inzet: met uitleg, een voorbeeld, een oefening op je eigen opdracht en een vraag om te checken of je het snapt (ongeveer vijftien minuten).<p><button onclick="go('les',{les:0})">Leer de methode</button></p></div>
  <div class="modi"><h2>Ken je de methode al? Kies waar je aan werkt</h2><p>Loop de onderdelen langs en kies per onderdeel: zelf, samen met AI, of uitbesteden. Je krijgt per onderdeel een advies, een privacycheck en een prompt om te kopiëren. Aan het eind heb je je werkwijze, op te slaan als PDF.</p>
- <div class="big"><button onclick="go('project',{sj:'studentstart',vb:false})">StudentStart<span>Oefenen in de workshop: je incheck-presentatie, wikipagina en reflectie. 7 onderdelen.</span></button>
- <button onclick="go('project',{sj:'startdocument',vb:false})">Startdocument<span>Wat je eind periode 2 inlevert. 10 onderdelen.</span></button></div></div></div>
- <div class="card vb"><b>Eerst zien hoe het werkt?</b> Bekijk een uitgewerkt voorbeeld van een verzonnen student, met alle keuzes, prompts en het overzicht ingevuld.<p><button class="tl" onclick="go('project',{sj:'studentstart',vb:true})">Voorbeeld StudentStart</button> <button class="tl" onclick="go('project',{sj:'startdocument',vb:true})">Voorbeeld Startdocument</button></p></div>
+ <div class="big"><button onclick="go('project',{sj:'startdocument',vb:false})">Startdocument<span>Wat je eind periode 2 inlevert. 10 onderdelen.</span></button>
+ <button onclick="go('project',{sj:'studentstart',vb:false})">StudentStart<span>Oefenen in de workshop: je incheck-presentatie, wikipagina en reflectie. 7 onderdelen.</span></button></div></div></div>
+ <div class="card vb"><b>Eerst zien hoe het werkt?</b> Bekijk een uitgewerkt voorbeeld van een verzonnen student, met alle keuzes, prompts en het overzicht ingevuld.<p><button class="tl" onclick="go('project',{sj:'startdocument',vb:true})">Voorbeeld Startdocument</button> <button class="tl" onclick="go('project',{sj:'studentstart',vb:true})">Voorbeeld StudentStart</button></p></div>
  <div class="card accent"><b>Wat je invult, blijft alleen in dit tabblad.</b> Sluit je het, dan is het weg. Sla je overzicht op als PDF voordat je stopt. Je hoeft niet alles in één keer: doe de onderdelen waar je nu aan werkt. De app stuurt niets weg en heeft geen AI ingebouwd. De prompts werken in elke chatbot; welke je gebruikt, kies je zelf.</div>
  `;return}
  if(s==='les'){document.getElementById('sub').textContent='De methode leren';renderLes(A);return}
@@ -137,6 +137,6 @@ window.addEventListener('beforeunload',e=>{if(heeftInvoer()&&JSON.stringify(DATA
 function voorPrint(){document.querySelectorAll('.printtekst').forEach(x=>x.remove());
  document.querySelectorAll('#app textarea').forEach(t=>{const d=document.createElement('div');d.className='printtekst';d.textContent=t.value.trim()||'(niet ingevuld)';t.after(d)})}
 window.addEventListener('beforeprint',voorPrint);
-const VERSIE='1.1.3';
+const VERSIE='1.1.4';
 document.getElementById('versie').textContent=VERSIE;
 render('start');

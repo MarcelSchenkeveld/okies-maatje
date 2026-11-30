@@ -1,5 +1,10 @@
 # Versies
 
+## 1.1.4 (30-11-2026)
+
+- Startdocument staat overal voor StudentStart: de keuze op het startscherm (Startdocument links), de knoppen met voorbeelden, de knoppen aan het eind van de leerroute en de beschrijvingen in `index.html` en de leerroute. Alleen de volgorde is veranderd (besluit Marcel 30-11-2026: de workshop van 1-12-2026 richt zich op het startdocument).
+- Versienummer achter de bestanden naar `?v=1.1.4`.
+
 ## 1.1.3 (26-11-2026)
 
 - Het versienummer staat achter de css- en js-bestanden in `index.html` (`?v=1.1.3`). Na een update toont de browser meteen de nieuwe versie, in plaats van tot tien minuten de oude uit zijn geheugen.
