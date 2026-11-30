@@ -45,7 +45,7 @@ function render(s){if(s==='ond'&&!st.vb)bewaarOnd();bewaar();const A=document.ge
  <div class="card accent">Waarom vragen we dit? De app vult hiermee alvast de prompts in die je per onderdeel krijgt. Dit komt dus in een chatbot terecht. Schrijf het zo dat het in een chatbot mag: geen naam van je opdrachtgever, geen interne cijfers.</div>
  <div class="nav"><button class="sec" onclick="go('start')">Terug</button><button onclick="go('lijst')">Naar de onderdelen</button></div>`;return}
  if(s==='lijst'){A.innerHTML=`<div class="paginakop">${TEGEL('o','groot')}<h2>Ontleden: de onderdelen van je ${sj.naam}</h2></div><p>${sj.kern}</p>${U('lijst')}<p class="small">${st.vb?'Gekleurd: de keuze van de voorbeeldstudent. Licht: het standaardadvies, als de student daarvan afweek.':'Je hoeft niet alles vandaag. Begin bij het onderdeel waar je nu aan werkt. De pil is het standaardadvies; jij kiest.'}</p>
- <ul class="list">${sj.ond.map((o,i)=>{const c=D().ond[i],v=st.vb?VB[st.sj].ond[i]:(c&&c.keuze?{k:c.keuze,r:c.rol}:null);return `<li tabindex="0" role="button" onclick="go('ond',{i:${i}})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('ond',{i:${i}})}"><span class="nr">${String(i+1).padStart(2,'0')}</span><span class="nm">${esc(o[0])}<span class="lu">${chips(o[1])}</span></span><span class="status">${v?'<span class="vink">✓</span> '+pil(v.k)+(v.r?` <span class="small">${v.r}</span>`:'')+(v.k!==o[2]?' '+pil(o[2],1):''):pil(o[2])}</span></li>`}).join('')}</ul>
+ <ul class="list">${sj.ond.map((o,i)=>{const c=D().ond[i],v=st.vb?VB[st.sj].ond[i]:(c&&c.keuze?{k:c.keuze,r:c.rol}:null);return `<li tabindex="0" role="button" onclick="go('ond',{i:${i}})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('ond',{i:${i}})}"><span class="nr">${String(i+1).padStart(2,'0')}</span><span class="nm">${esc(o[0])}<span class="lu">${chips(o[1])}</span></span><span class="status">${v?'<span class="vink">✓</span> '+pil(v.k)+(v.r?` <span class="small">${v.r}</span>`:'')+(o[2]&&v.k!==o[2]?' '+pil(o[2],1):''):(o[2]?pil(o[2]):'')}</span></li>`}).join('')}</ul>
  ${st.vb?'':`<div class="q"><input type="text" id="nieuwestap" placeholder="Eigen stap, bijvoorbeeld: expertinterview voorbereiden" onkeydown="if(event.key==='Enter')eigenStap()" style="flex:1;min-width:200px"> <button class="sec" onclick="eigenStap()">+ Eigen stap toevoegen</button></div>`}
  <div class="nav"><button class="sec" onclick="go('project')">Terug</button><button onclick="go('overzicht')">Naar het overzicht</button></div>`;return}
  if(s==='ond'){const o=sj.ond[st.i],k=st.keuze,wc=o[1].includes('WC1'),v=vbOnd();
@@ -56,8 +56,8 @@ function render(s){if(s==='ond'&&!st.vb)bewaarOnd();bewaar();const A=document.ge
  ${k==='zelf'&&o[3]?`<br>Eventueel daarna als hulp, zonder dat AI het werk doet: ${rb(o[3])}`:''}
  ${ROL[k].length?'<br>Kies een rol: '+ROL[k].map(rb).join(''):''}
  ${st.rol?`<br><span class="small">De ${st.rol} ${ROLUIT[st.rol]}</span>`:''}
- <br><span class="small">Standaardadvies voor dit onderdeel: ${pil(o[2])} ${o[2]==='zelf'?(o[3]?'(eventueel daarna '+o[3]+')':''):'met rol '+o[3]}</span>
- ${k!==o[2]?`<label class="small"><br>Waarom kies jij anders? (één regel)${st.vb?ta(v&&v.a||'',''):tb('a',cur().a||'','')}</label>`:''}
+ ${o[2]?`<br><span class="small">Standaardadvies voor dit onderdeel: ${pil(o[2])} ${o[2]==='zelf'?(o[3]?'(eventueel daarna '+o[3]+')':''):'met rol '+o[3]}</span>`:''}
+ ${o[2]&&k!==o[2]?`<label class="small"><br>Waarom kies jij anders? (één regel)${st.vb?ta(v&&v.a||'',''):tb('a',cur().a||'','')}</label>`:''}
  <label class="small"><br>Waarom deze keuze? (één regel; dit is later je onderbouwing)${st.vb?ta(v?v.w:'',''):tb('w',cur().w||'','')}</label></div>`:'';
  const rol=st.rol,ps=privStand(o);
  const pv=(n,vraag)=>`<div class="q"><b>${vraag}</b>${['ja','nee'].map(a=>`<button class="sec ${st.p[n]===a?'sel':''}" onclick="st.p[${n}]='${a}';render('ond')">${a}</button>`).join('')}</div>`;
@@ -72,7 +72,7 @@ function render(s){if(s==='ond'&&!st.vb)bewaarOnd();bewaar();const A=document.ge
  ${['Leren','Snelheid','Kwaliteit'].map(n=>`<div class="lsk"><b>${n}</b>${['−','=','+'].map(x=>`<button class="sec ${st.q[n]===x?'sel':''}" onclick="st.q['${n}']='${x}';render('ond')">${x}</button>`).join('')}</div>`).join('')}
  ${st.q.Leren==='−'&&(o[1].includes('KB1')||wc)?'<div class="warn">Hier zit je beoordeling. Kun je dit straks in het assessment uitleggen?</div>':''}</div>
  <div class="card white station" id="st-i">${STKOP('I',rol||'')}${U('instrueren')}<p class="verwijs">${TEGEL('S')}<span>Voordat je iets in je chatbot plakt: check bij <a href="#st-s" onclick="document.getElementById('st-s').scrollIntoView();return false">Spelregels</a> of het erin mag.</span></p>
- ${rol?`<div class="prompt">${delen(vul(PROMPT[rol]))}</div><p class="small">Vier promptdelen: rol, context, instructies, voorbeeld.</p><p><button onclick="kopieer(vulT(PROMPT[st.rol]),this)">Kopieer prompt</button> <span class="small">${st.vb?'Gemarkeerd: wat de app en de student hebben ingevuld. De rest vult de student zelf in, bijvoorbeeld de eigen tekst.':'Gemarkeerd: wat de app al voor je invulde.'}</span></p>`:'<p>Zelf doen, wel met dezelfde vragen: verwacht eerst wat eruit moet komen; maak het en noteer waar je vastliep; check bij de bron; vraag feedback aan een medestudent of je LAB-coach; leg vast wat je zelf deed en waarom zonder AI.</p>'}</div>
+ ${rol?`<div class="prompt">${delen(vul(PROMPT[rol]))}</div><p class="small">Vier promptdelen: rol, context, instructies, voorbeeld.</p><p><button onclick="kopieer(vulT(PROMPT[st.rol]),this)">Kopieer prompt</button> <span class="small">${st.vb?'Gemarkeerd: wat de app en de student hebben ingevuld. De rest vult de student zelf in, bijvoorbeeld de eigen tekst.':'Gemarkeerd: wat de app al voor je invulde.'}</span></p>`:'<p>Zelf doen, wel met dezelfde vragen: verwacht eerst wat eruit moet komen; maak het en noteer waar je vastliep; check bij de bron; vraag feedback aan een medestudent of je coach; leg vast wat je zelf deed en waarom zonder AI.</p>'}</div>
  <div class="card white station" id="st-e">${STKOP('E')}${U('evalueren')}<p>${rol?CHECK[rol]:'Check je werk bij de bron, niet uit je hoofd.'}</p><p class="small">Let op drie valkuilen: verzonnen (bronnen en cijfers die niet bestaan), eenzijdig (wat ontbreekt?), te aardig (laat AI je idee aanvallen).</p></div>
  <div class="card white station" id="st-s">${STKOP('S','Mag dit erin?')}${U('spelregels')}
  ${pv(0,'Werk je hier met vertrouwelijke gegevens van je opdrachtgever (interne cijfers, documenten)?')}${pv(1,'Met persoonsgegevens van respondenten, experts of klanten?')}${pv(2,'Weet je welke afspraken je opdrachtgever over AI heeft?')}
@@ -86,11 +86,11 @@ function render(s){if(s==='ond'&&!st.vb)bewaarOnd();bewaar();const A=document.ge
  <div class="card accent"><b>Patroon.</b> Je deed ${n('zelf')} ${n('zelf')===1?'onderdeel':'onderdelen'} zelf, ${n('samen')} samen met AI en ${n('uit')} uitbesteed. ${min.length?'Bij '+min.map(([r,o])=>esc(o[0])).join(' en ')+' staat leren op min, terwijl daar je beoordeling zit (KB1 of WC1). Kun je dat in het assessment uitleggen?':'Bij geen enkel KB1- of WC1-onderdeel staat leren op min.'} Een spiegel, geen oordeel.</div>`:'<div class="card accent">Je hebt nog bij geen enkel onderdeel een keuze gemaakt. Ga terug naar de onderdelen en begin bij het onderdeel waar je nu aan werkt.</div>'}
  <h3 class="sthead op-veld">${TEGEL('S')}<span><span class="sttitel">Je werkwijze in vijf regels</span></span></h3>
  <div class="card white">${REGELS.map((l,i)=>`<label>${l}${st.vb?`<textarea rows="${Math.max(2,Math.ceil(rg[i].length/85))}">${esc(rg[i])}</textarea>`:tb('r:'+i,rg[i],'')}</label>`).join('')}</div>
- <p class="small">${st.sj==='startdocument'?'Bij het startdocument hoort dit bij het onderdeel methode. ':''}Neem het mee naar je gesprek met je LAB-coach.${st.vb?'':' Sla je overzicht op als PDF of kopieer het als tekst: sluit je het tabblad, dan is wat je invulde weg.'}</p>
+ <p class="small">${st.sj==='startdocument'?'Bij het startdocument kun je dit bij het onderdeel methode zetten: zo maak je je methode transparant.':''}${st.vb?'':' Sla je overzicht op als PDF of kopieer het als tekst: sluit je het tabblad, dan is wat je invulde weg.'}</p>
  <div class="nav"><button class="sec" onclick="go('lijst')">Terug</button><span><button class="sec" onclick="kopieer(overzichtTekst(),this,true)">Kopieer als tekst</button> <button onclick="opgeslagen=JSON.stringify(DATA);voorPrint();window.print()">Opslaan als PDF</button></span></div>`;}}
 function kies(key,a){st.q[key]=a;if(key==='a'){delete st.q.b;delete st.q.c;st.keuze=null;st.rol=null}
  if(key==='b')st.keuze=a==='ja'?'samen':'zelf';if(key==='c')st.keuze=a==='ja'?'uit':'zelf';
- if(key!=='a'){const o=S[st.sj].ond[st.i];st.rol=st.keuze==='zelf'?null:(ROL[st.keuze].includes(o[3])?o[3]:ROL[st.keuze][0])}
+ if(key!=='a'){const o=S[st.sj].ond[st.i];st.rol=st.keuze==='zelf'||!o[2]?null:(ROL[st.keuze].includes(o[3])?o[3]:ROL[st.keuze][0])}
  render('ond')}
 // ===== Eigen invoer: bewaren per tabblad (sessionStorage, besluit 18-11-2026) =====
 const SK='okies-maatje-v1',BASIS={studentstart:S.studentstart.ond.length,startdocument:S.startdocument.ond.length};
@@ -99,7 +99,7 @@ const leeg=()=>({velden:['',''],ond:{},extra:[],regels:['','','','','']});
 let DATA=null,opgeslagen='';
 try{DATA=JSON.parse(sessionStorage.getItem(SK)||'null')}catch(e){DATA=null}
 if(!DATA||!DATA.studentstart||!DATA.startdocument)DATA={studentstart:leeg(),startdocument:leeg(),m:null};
-const mkStap=t=>[t,[],'zelf','feedbackgever','Je eigen stap: wat moet hier straks liggen?','Bepaal zelf wat hier van jou moet zijn.','Let op de privacycheck en op verzonnen bronnen en cijfers.','G'];
+const mkStap=t=>[t,[],null,'feedbackgever','Je eigen stap: wat moet hier straks liggen?','Bepaal zelf wat hier van jou moet zijn.','Let op de privacycheck en op verzonnen bronnen en cijfers.','G'];
 ['studentstart','startdocument'].forEach(k=>(DATA[k].extra||[]).forEach(t=>S[k].ond.push(mkStap(t))));
 if(DATA.m)Object.assign(st.m,DATA.m);
 function D(){return DATA[st.sj]}
@@ -115,7 +115,7 @@ function eigenStap(){const el=document.getElementById('nieuwestap'),t=(el&&el.va
 function rijen(){const sj=S[st.sj];
  if(st.vb)return VB[st.sj].ond.map((r,i)=>[r,sj.ond[i]]);
  return sj.ond.map((o,i)=>{const c=D().ond[i];if(!c||!c.keuze)return null;const q=c.q||{};
-  return [{k:c.keuze,r:c.rol,l:q.Leren,s:q.Snelheid,q:q.Kwaliteit,w:c.w||'',a:c.keuze!==o[2]?(c.a||''):''},o]}).filter(Boolean)}
+  return [{k:c.keuze,r:c.rol,l:q.Leren,s:q.Snelheid,q:q.Kwaliteit,w:c.w||'',a:o[2]&&c.keuze!==o[2]?(c.a||''):''},o]}).filter(Boolean)}
 function regels(){if(st.vb)return VB[st.sj].regels;const d=D();
  if(!d.r1eigen){const ai=rijen().filter(([r])=>r.k!=='zelf');
   d.regels[0]=ai.length?'Ik gebruikte AI bij: '+ai.map(([r,o])=>lc(o[0])+' ('+(r.k==='samen'?'samen met AI':'uitbesteed')+(r.r?', als '+r.r:'')+')').join('; ')+'. De rest deed ik zelf.':''}
@@ -137,6 +137,6 @@ window.addEventListener('beforeunload',e=>{if(heeftInvoer()&&JSON.stringify(DATA
 function voorPrint(){document.querySelectorAll('.printtekst').forEach(x=>x.remove());
  document.querySelectorAll('#app textarea').forEach(t=>{const d=document.createElement('div');d.className='printtekst';d.textContent=t.value.trim()||'(niet ingevuld)';t.after(d)})}
 window.addEventListener('beforeprint',voorPrint);
-const VERSIE='1.1.4';
+const VERSIE='1.1.5';
 document.getElementById('versie').textContent=VERSIE;
 render('start');

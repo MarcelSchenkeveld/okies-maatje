@@ -1,5 +1,15 @@
 # Versies
 
+## 1.1.5 (30-11-2026)
+
+Vier kleine punten uit de oefening van Merel in 1.1.4 (besluit Marcel 30-11-2026):
+
+- Een eigen stap heeft geen standaardadvies meer. Er staat dus geen regel "Standaardadvies" en geen veld "Waarom kies jij anders?"; alleen "Waarom deze keuze?" blijft. In de lijst staat bij een eigen stap zonder keuze geen pil.
+- Bij een eigen stap staat geen rol vooraf aangeklikt bij samen met AI of uitbesteden: de student kiest zelf. Bij zelf doen blijft feedbackgever als mogelijke hulp staan.
+- Overzicht: "Bij het startdocument kun je dit bij het onderdeel methode zetten: zo maak je je methode transparant." De zin over de LAB-coach is weg.
+- Bij zelf doen: "vraag feedback aan een medestudent of je coach".
+- Versienummer achter de bestanden naar `?v=1.1.5`.
+
 ## 1.1.4 (30-11-2026)
 
 - Startdocument staat overal voor StudentStart: de keuze op het startscherm (Startdocument links), de knoppen met voorbeelden, de knoppen aan het eind van de leerroute en de beschrijvingen in `index.html` en de leerroute. Alleen de volgorde is veranderd (besluit Marcel 30-11-2026: de workshop van 1-12-2026 richt zich op het startdocument).
