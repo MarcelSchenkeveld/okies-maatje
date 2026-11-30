@@ -1,5 +1,10 @@
 # Versies
 
+## 1.1.8 (30-11-2026)
+
+- Startscherm: onder de knop StudentStart staat "Voor de StudentStart: je incheck-presentatie, wikipagina en reflectie. 7 onderdelen." in plaats van "Oefenen in de workshop: ...". Zo noemt alleen Startdocument de workshop (restpunt Iris, besluit Marcel 30-11-2026).
+- Versienummer achter de bestanden naar `?v=1.1.8`.
+
 ## 1.1.7 (30-11-2026)
 
 Vijf kleine UX-punten van Iris op de studentroute van 1-12-2026:
