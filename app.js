@@ -161,6 +161,6 @@ window.addEventListener('beforeunload',e=>{if(heeftInvoer()&&JSON.stringify(DATA
 function voorPrint(){document.querySelectorAll('.printtekst').forEach(x=>x.remove());
  document.querySelectorAll('#app textarea').forEach(t=>{const d=document.createElement('div');d.className='printtekst';d.textContent=t.value.trim()||'(niet ingevuld)';t.after(d)})}
 window.addEventListener('beforeprint',voorPrint);
-const VERSIE='1.1.9';
+const VERSIE='1.1.10';
 document.getElementById('versie').textContent=VERSIE;
 render('start');

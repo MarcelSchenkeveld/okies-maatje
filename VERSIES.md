@@ -1,5 +1,10 @@
 # Versies
 
+## 1.1.10 (30-11-2026)
+
+- Overzicht en PDF, kolom Rol: icoon en rolnaam blijven op één regel (`.tabel .rolnaam{white-space:nowrap}`). Eerder brak bij 7 van de 9 rollen de naam onder het icoon (bevinding M van Iris, besluit Marcel 30-11-2026). De regel geldt alleen in de tabel, zodat de lange rolzin in een onderdeel gewoon blijft afbreken.
+- Versienummer achter de bestanden naar `?v=1.1.10`.
+
 ## 1.1.9 (30-11-2026)
 
 - Elke AI-rol heeft overal zijn icoon, dezelfde als in de oKIES-beslisboom v2.4. Dat geldt voor de rolknoppen en de rolzin in een onderdeel, de kop van Instrueren, de status in de lijst, de kolom Rol in het overzicht en de PDF, de regel met het standaardadvies, de beslisboom, en in de leerroute voor de rollenlijsten, de rolknoppen en de zin bij Instrueren (besluit Marcel 30-11-2026). De iconen staan in `rollen.js` en nemen de tekstkleur over. "Kopieer als tekst" en de prompts blijven zonder icoon.

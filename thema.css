@@ -250,3 +250,4 @@ header .htitel{min-width:0}
 .ric{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.3em;flex:none}
 button .ric{margin-right:.35em}
 .sttitel .ric{width:1em;height:1em;vertical-align:-.12em}
+.tabel .rolnaam{white-space:nowrap}
