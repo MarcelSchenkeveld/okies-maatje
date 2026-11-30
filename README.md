@@ -17,6 +17,7 @@ Daarnaast is er een leerroute van acht korte stappen voor wie de methode nog nie
 - `stijl.css`: de basisopmaak, ook voor afdrukken (PDF).
 - `thema.css`: de vormgeving "Speelveld" (donker speelveld, lichte kaarten, de letters o K I E S als speltegels), geladen na `stijl.css`. Zonder dit bestand en de tegels in `app.js` is het weer de vormgeving van 1.0.0.
 - `inhoud.js`: alle teksten van de sjablonen, onderdelen, prompts en het voorbeeld. Een tekst aanpassen of een onderdeel toevoegen kan hier, zonder de code te raken.
+- `rollen.js`: de iconen bij de acht AI-rollen (uit de oKIES-beslisboom v2.4).
 - `leerroute.js`: de leerroute en de beslisboom.
 - `app.js`: de schermen, de keuzes, het bewaren per tabblad, kopiëren en afdrukken.
 - `iconen/`: logo en iconen van oKIES.

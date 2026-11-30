@@ -245,3 +245,8 @@ header .htitel{min-width:0}
 .verwijs .tegel b{font-size:19px;margin-top:0}
 .verwijs a{color:var(--tealdonker)}
 @media print{.verwijs{display:none}}
+
+/* 1.1.9: icoon bij elke AI-rol */
+.ric{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.3em;flex:none}
+button .ric{margin-right:.35em}
+.sttitel .ric{width:1em;height:1em;vertical-align:-.12em}
