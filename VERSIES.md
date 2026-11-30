@@ -1,5 +1,12 @@
 # Versies
 
+## 1.1.11 (30-11-2026)
+
+- De prompt-iconen (rol, context, instructie, voorbeeld) staan nu ook op twee nieuwe plekken (verzoek Marcel 30-11-2026):
+  - Onder "Bekijk de hele beslisboom" bij Kiezen staat het blok "Instrueer scherp" uit beslisboom v2.4. Het toont de vier promptdelen in blauwe vakjes, elk met zijn icoon in een wit rondje vóór de titel.
+  - Het bijschrift onder de prompt ("Vier promptdelen: …") heeft bij elk woord een klein icoon op teksthoogte.
+- Versienummer achter de bestanden naar `?v=1.1.11`.
+
 ## 1.1.10 (30-11-2026)
 
 - Overzicht en PDF, kolom Rol: icoon en rolnaam blijven op één regel (`.tabel .rolnaam{white-space:nowrap}`). Eerder brak bij 7 van de 9 rollen de naam onder het icoon (bevinding M van Iris, besluit Marcel 30-11-2026). De regel geldt alleen in de tabel, zodat de lange rolzin in een onderdeel gewoon blijft afbreken.

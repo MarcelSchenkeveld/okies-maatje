@@ -251,3 +251,15 @@ header .htitel{min-width:0}
 button .ric{margin-right:.35em}
 .sttitel .ric{width:1em;height:1em;vertical-align:-.12em}
 .tabel .rolnaam{white-space:nowrap}
+/* 1.1.11: blok Instrueer scherp in de beslisboom (zoals beslisboom v2.4) en prompticonen in het bijschrift */
+.ischerp{background:#eaf4fd;border:1px solid #bcd8f3;border-radius:10px;padding:10px 12px;margin:10px 0;color:var(--inkt)}
+.ischerp h4{color:var(--b);font-size:15px;margin:0}
+.ischerp h4 em{font-style:normal;font-weight:400;color:var(--zacht);font-size:13px;margin-left:6px}
+.ischerp .rij{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.ischerp .rij div{border-radius:8px;padding:7px 8px;font-size:13px;line-height:1.25}
+.ischerp .rij b{display:flex;align-items:center;gap:6px;font-size:14px;margin-bottom:2px}
+.ischerp .p1{background:#0076e0;color:#fff}.ischerp .p2{background:#2b8fe8;color:#fff}.ischerp .p3{background:#57a8ef;color:#fff}.ischerp .p4{background:#8fc5f4;color:#0b3d68}
+.pico{flex:none;width:22px;height:22px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center}
+.pico img{width:82%;height:82%;object-fit:contain}
+.pw{white-space:nowrap}.pw img{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.25em}
+@media(max-width:640px){.ischerp .rij{grid-template-columns:1fr 1fr}}
