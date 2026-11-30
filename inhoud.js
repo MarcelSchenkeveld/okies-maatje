@@ -94,7 +94,7 @@ const OPDR=[
 
 // uitleg bij elke stap in het onderdeel-scherm (begeleide modus), met de stap van de leerroute (UL)
 const UIT={
- lijst:'Dit zijn de onderdelen van je product: zo is het al ontleed. Is een onderdeel groot, zoals de externe analyse, open het dan en knip het op bij Ontleden, met <i>Knip dit onderdeel op: + stap</i>. Je stappen komen in de lijst direct onder dat onderdeel; loop elke stap apart door. Onderaan de lijst kun je ook een losse eigen stap toevoegen.',
+ lijst:'Dit zijn de onderdelen van je product: zo is het al ontleed. Is een onderdeel groot, zoals de externe analyse, open het dan en knip het op bij Ontleden, met <i>+ Eigen stap toevoegen</i>. Je stappen komen in de lijst direct onder dat onderdeel; loop elke stap apart door. Onderaan de lijst kun je met <i>+ Losse stap toevoegen</i> een stap toevoegen die nergens onder hoort.',
  kop:'Begin hier: wat wordt in dit onderdeel beoordeeld, en wat moet van jou zijn? Daarmee weet je of hier je leerdoel zit, en dat heb je zo nodig bij Kiezen.',
  kiezen:'De vragen hieronder zijn de beslisboom: je antwoord op vraag 1 bepaalt welke vraag 2 je krijgt, en die geeft de manier. Beantwoord ze voor dit onderdeel, niet voor je hele product. Kies daarna een rol: samen-rollen laten jou denken, uitbesteed-rollen leveren iets wat jij controleert. Het advies is een advies; wijk je af, schrijf dan op waarom. Die regel is later je onderbouwing.',
  drie:'Vergelijk met hetzelfde onderdeel zonder AI. Sneller en beter zijn prima doelen, maar waar KB1 of WC1 staat, weegt leren het zwaarst.',

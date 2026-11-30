@@ -1,5 +1,17 @@
 # Versies
 
+## 1.1.7 (30-11-2026)
+
+Vijf kleine UX-punten van Iris op de studentroute van 1-12-2026:
+
+- A. Instrueren: zonder keuze staat er "Beantwoord eerst vraag 1 en 2 bij Kiezen. Dan zie je hier wat je doet."; bij samen of uitbesteden zonder rol "Kies bij Kiezen eerst een rol. Dan staat hier je prompt om te kopiëren." De zelf-doen-tekst staat er alleen nog bij zelf doen.
+- B. Na het opknippen staan je stappen onder elkaar als tikbare rijen (minstens 44px hoog), bijvoorbeeld "03.1 trends ordenen ›", met erboven "Open een stap en kies per stap: vraag 1 en 2, een rol en waarom." Na toevoegen blijft de cursor in het veld.
+- C. De knop in het onderdeel heet "+ Eigen stap toevoegen", zoals in draaiboek en slides; de knop onderaan de lijst heet "+ Losse stap toevoegen". De uitleg bij de lijst noemt beide.
+- D. Een deelstap toont bij Ontleden bij welk onderdeel hij hoort, met wat de assessor daar wil zien en wat van jou moet zijn, en krijgt de leeruitkomst van dat onderdeel (chip, criterium en de waarschuwing bij leren min).
+- K. Startscherm (Marcel): de kop boven de keuze is "Aan de slag met je eigen product"; Startdocument heeft als ondertitel "Hier vul je je eigen project in. Workshop: begin hier. 10 onderdelen."; de leerkaart begint met "Liever eerst de methode leren?"; de voorbeeldkaart met "Alleen bekijken: een voorbeeld." en de zin "Hierin kun je niets invullen." Op de telefoon staat het blok "Aan de slag met je eigen product" boven de leerkaart.
+- F. Prompt van een deelstap: "Het criterium" krijgt de tekst van de leeruitkomst van het onderdeel (via D), in plaats van een leeg vakje. Bij een losse stap staat er "[plak het criterium uit je beoordelingsformulier]". Andere rollen hebben bij een deelstap geen lege invulplekken; wat open blijft, staat als [invulplek] voor de student.
+- E. "Kopieer als tekst": "Leren ?, snelheid ?, kwaliteit ?." valt weg als de student bij de drie vragen niets aanklikte.
+
 ## 1.1.6 (30-11-2026)
 
 Een onderdeel opknippen in eigen stappen (vraag Merel, besluit Marcel 30-11-2026):

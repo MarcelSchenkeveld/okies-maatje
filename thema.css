@@ -59,7 +59,7 @@ h3{color:var(--inkt)}
 .tegelcel:nth-child(even) .tegel{transform:rotate(2.5deg) translateY(4px)}
 .herokop{font-size:clamp(22px,4.6vw,36px);font-weight:900;letter-spacing:-.02em;line-height:1.15;color:#fff;max-width:640px;margin:22px auto 6px}
 .startgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;margin-top:18px;align-items:stretch}
-@media(max-width:760px){.startgrid{grid-template-columns:1fr}}
+@media(max-width:760px){.startgrid{grid-template-columns:1fr}.startgrid .modi{order:-1}}
 .leer{margin:0;border-radius:24px;padding:22px;color:#fff;background:
   linear-gradient(150deg,rgba(0,163,166,.95),rgba(0,95,110,.95));box-shadow:var(--schaduw);position:relative;overflow:hidden}
 .leer::after{content:"";position:absolute;right:-40px;bottom:-40px;width:160px;height:160px;border-radius:40px;transform:rotate(18deg);background:rgba(255,255,255,.10)}
@@ -130,6 +130,11 @@ button:focus-visible,a:focus-visible,li:focus-visible{outline:3px solid var(--go
 @media(max-width:700px){.list li.deel{margin-left:22px}.list li.deel::before{left:-16px;width:11px}}
 .knip{margin-top:14px;padding-top:12px;border-top:2px dashed var(--lijn)}
 .knip .q{margin:8px 0 4px}
+.kniprijen{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.kniprij{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 14px;border-radius:12px;background:#f7f2f7;color:var(--inkt);text-decoration:none;font-weight:700}
+.kniprij:hover,.kniprij:focus-visible{background:#efe4ef}
+.kniprij .knr{color:var(--teal);font-weight:900;min-width:38px}
+.kniprij span:nth-child(2){flex:1}
 .tabel tr.deel td:first-child{padding-left:18px;font-weight:600}
 @media print{.knip{display:none}.list li.deel::before{border-color:#bbb}.list li{color:#1a1a1a!important;border:1px solid #ccc!important}.list li .nr{color:#999!important}}
 #app>.q{background:rgba(255,255,255,.06);border-radius:16px;padding:10px}
