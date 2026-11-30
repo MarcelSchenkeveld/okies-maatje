@@ -1,6 +1,6 @@
 # oKIES-maatje
 
-Een invulhulp bij de oKIES-methode voor studenten van CMC jaar 4 (Commerciële Economie, Fontys). De student loopt de onderdelen van de StudentStart of het startdocument langs en kiest per onderdeel: zelf doen, samen met AI of uitbesteden aan AI. Per onderdeel krijgt de student een advies, de beslisboom, drie vragen (leren, snelheid, kwaliteit), een privacycheck en een kant-en-klare prompt voor de eigen chatbot. Aan het eind staat een overzicht met de werkwijze in vijf regels, op te slaan als PDF of te kopiëren als tekst.
+Een invulhulp bij de oKIES-methode voor studenten van CMC jaar 4 (Creative Marketing Concepts, Fontys). De student loopt de onderdelen van de StudentStart of het startdocument langs en kiest per onderdeel: zelf doen, samen met AI of uitbesteden aan AI. Per onderdeel krijgt de student een advies, de beslisboom, drie vragen (leren, snelheid, kwaliteit), een privacycheck en een kant-en-klare prompt voor de eigen chatbot. Aan het eind staat een overzicht met de werkwijze in vijf regels, op te slaan als PDF of te kopiëren als tekst.
 
 Daarnaast is er een leerroute van acht korte stappen voor wie de methode nog niet kent, en een uitgewerkt voorbeeld van een verzonnen student.
 

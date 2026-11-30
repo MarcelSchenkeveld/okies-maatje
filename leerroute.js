@@ -7,7 +7,7 @@ const rij=t=>Math.max(2,Math.ceil(String(t||'').length/70)+String(t||'').split('
 function mta(key,ph,rows){return `<textarea rows="${Math.max(rows||2,rij(st.m[key]))}" placeholder="${esc(ph)}" oninput="st.m['${key}']=this.value">${esc(st.m[key])}</textarea>`}
 const PLINE=(rol,kop)=>{const r=PROMPT[rol].split('\n').find(l=>l.startsWith(kop));return r?r.slice(r.indexOf(':')+1).trim().replace(/^"|"$/g,''):''};
 function mRol(r){st.m.rol=r;st.m.pr_rol=(PLINE(r,'Rol')||('Je bent mijn '+r+'.')).replace('[stap]',mStap()?lc(mStap()):'[stap]');
- st.m.pr_context=`Ik ben vierdejaarsstudent Commerciële Economie (afstudeersemester Creative Marketing, Fontys). Ik werk aan ${lc(st.m.opdracht.trim()||OPDR[0][0])}. De stap waar ik nu aan werk: ${(mStap()||'[stap]').toLowerCase()}. Dit heb ik zelf al: [wat je al hebt of weet].`;
+ st.m.pr_context=`Ik ben vierdejaarsstudent Creative Marketing Concepts (afstudeersemester, Fontys). Ik werk aan ${lc(st.m.opdracht.trim()||OPDR[0][0])}. De stap waar ik nu aan werk: ${(mStap()||'[stap]').toLowerCase()}. Dit heb ik zelf al: [wat je al hebt of weet].`;
  st.m.pr_instr=PLINE(r,'Instructies');st.m.pr_vb=PLINE(r,'Voorbeeld');render('les')}
 const lesPrompt=()=>['Rol: '+st.m.pr_rol,'Context: '+st.m.pr_context,'Instructies: '+st.m.pr_instr,st.m.pr_vb?'Voorbeeld van wat ik verwacht: '+st.m.pr_vb:''].filter(Boolean).join('\n');
 function mKies(key,a){const q=st.m.q;q[key]=a;if(key==='a'){delete q.b;delete q.c;st.m.keuze=null}

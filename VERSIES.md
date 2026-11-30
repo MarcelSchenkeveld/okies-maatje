@@ -1,5 +1,10 @@
 # Versies
 
+## 1.1.12 (30-11-2026)
+
+- De naam van de opleiding is nu "Creative Marketing Concepts" in plaats van "Commerciële Economie" (verzoek Marcel 30-11-2026). Dat geldt voor de footer, de contextzin van de prompt in de leerroute ("Ik ben vierdejaarsstudent Creative Marketing Concepts (afstudeersemester, Fontys)") en de README. "Commerciële koers" in KB1 blijft staan, net als "commercial".
+- Versienummer achter de bestanden naar `?v=1.1.12`.
+
 ## 1.1.11 (30-11-2026)
 
 - De prompt-iconen (rol, context, instructie, voorbeeld) staan nu ook op twee nieuwe plekken (verzoek Marcel 30-11-2026):
