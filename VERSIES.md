@@ -1,5 +1,10 @@
 # Versies
 
+## 1.1.13 (01-12-2026)
+
+- In de prompt voor de uitlegger staat nu "Ik zit in het afstudeersemester Creative Marketing Concepts (CMC)" in plaats van "Creative Marketing (CMC)" (verzoek Marcel 01-12-2026).
+- Versienummer achter de bestanden naar `?v=1.1.13`.
+
 ## 1.1.12 (30-11-2026)
 
 - De naam van de opleiding is nu "Creative Marketing Concepts" in plaats van "Commerciële Economie" (verzoek Marcel 30-11-2026). Dat geldt voor de footer, de contextzin van de prompt in de leerroute ("Ik ben vierdejaarsstudent Creative Marketing Concepts (afstudeersemester, Fontys)") en de README. "Commerciële koers" in KB1 blijft staan, net als "commercial".
